@@ -148,7 +148,7 @@ const bulkSendSlice = createSlice({
         state.error = action.payload;
       })
 
-      // Edit scheduled campaign
+      // ✏️ Edit scheduled campaign
       .addCase(editScheduledCampaign.pending, (state) => {
         state.loading = true;
         state.error = null;

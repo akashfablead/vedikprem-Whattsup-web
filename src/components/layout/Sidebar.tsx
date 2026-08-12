@@ -16,6 +16,7 @@ import {
   Package,
   Activity,
   Eye,
+  Inbox,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +35,6 @@ export const Sidebar = ({ mobileOpen, setMobileOpen }) => {
     // { title: "Automation", url: "/automation", icon: Activity },
     // { title: "Details", url: "/messageDetails", icon: Eye },
     // { title: "Credits", url: "/credits", icon: IndianRupee },
-
     // ...(role === "admin"
     //   ? [
     //     { title: "Packages", url: "/purchage", icon: Package },
@@ -46,6 +46,7 @@ export const Sidebar = ({ mobileOpen, setMobileOpen }) => {
     { title: "Groups", url: "/groups", icon: Folder },
 
     // { title: "Chat", url: "/chat", icon: MessageCircle },
+    { title: "Chat", url: "/message-inbox", icon: Inbox },
     // ...(role === "admin"
     //   ? [{ title: "Users", url: "/users", icon: UserCog }]
     //   : []),
@@ -106,7 +107,7 @@ export const Sidebar = ({ mobileOpen, setMobileOpen }) => {
           <div className="text-sidebar-foreground/60 text-xs text-start">
             © {new Date().getFullYear()}{" "}
             <a
-              href="https://fableadtechnolabs.com"
+              href="https://www.fableadtech.com/"
               target="_blank"
               className="hover:underline"
               rel="noopener noreferrer"

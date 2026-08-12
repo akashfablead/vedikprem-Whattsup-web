@@ -7,16 +7,22 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
-    // proxy: {
-    //   "/api": {
-    //     target: "https://vedikprem-whatsapp.fableadtech.in/services",
-    //     changeOrigin: true,
-    //     secure: false,
-    //   },
-    // },
+    proxy: {
+      "/api": {
+        target: "https://vedikprem-whatsapp.fableadtech.in/services",
+        changeOrigin: true,
+        secure: false,
+      },
+      "/cors-proxy": {
+        target: "https://vedikprem-whatsapp.fableadtech.in/services",
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/cors-proxy/, ''),
+      },
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(
-    Boolean
+    Boolean,
   ),
   resolve: {
     alias: {

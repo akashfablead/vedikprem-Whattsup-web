@@ -9,7 +9,6 @@ import { store } from "./app/store";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AppLayout } from "@/components/layout/AppLayout";
 import PlanHistory from "./pages/PlanHistory";
-
 // Auth Pages
 import { Login } from "@/pages/Login";
 import { ForgotPassword } from "@/pages/ForgotPassword";
@@ -54,6 +53,7 @@ import SubscriptionGuard from "./pages/SubscriptionGuard";
 import { Automation } from "./pages/Automation";
 import { WABAStatus } from "./pages/WABAStatus";
 import MessageDetails from "./pages/MessageDetails";
+import { MessageInbox } from "./pages/MessageInbox";
 
 const AppRoutes = () => {
   // const { error } = useError();
@@ -96,11 +96,11 @@ const AppRoutes = () => {
             <Route path="groups/:id" element={<GroupDetails />} />
             <Route path="plan-history" element={<PlanHistory />} />
             <Route path="templates" element={<Templates />} />
+            <Route path="templates/new" element={<CreateTemplate />} />
             <Route
               path="templates/requested-guide"
               element={<RequestedTemplateGuide />}
             />
-            <Route path="templates/new" element={<CreateTemplate />} />
             <Route path="templates/:id" element={<TemplateView />} />
             <Route path="campaigns" element={<Campaigns />} />
             <Route path="messageDetails" element={<MessageDetails />} />
@@ -123,6 +123,7 @@ const AppRoutes = () => {
             <Route path="profile" element={<Profile />} />
             <Route path="media" element={<Media />} />
             <Route path="media/:id" element={<MediaView />} />
+            <Route path="message-inbox" element={<MessageInbox />} />
           </Route>
         </Route>
 

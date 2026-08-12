@@ -28,13 +28,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const Media = () => {
   const { toast } = useToast();
@@ -184,9 +178,9 @@ const Media = () => {
   }
 
   return (
-    <div className="container mx-auto px-4 space-y-6">
+    <div className="container mx-auto px-0 sm:px-6 lg:px-4 space-y-4">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4">
         <div>
           <h1 className="text-2xl font-bold">Media Library</h1>
           <p className="text-muted-foreground text-sm">
@@ -249,10 +243,9 @@ const Media = () => {
                   >
                     <span
                       className={`absolute top-2 right-2 text-[11px] font-semibold px-2 py-1 rounded-full 
-                        ${
-                          file.mime_type.startsWith("image/")
-                            ? "bg-blue-500 text-white"
-                            : "bg-purple-500 text-white"
+                        ${file.mime_type.startsWith("image/")
+                          ? "bg-blue-500 text-white"
+                          : "bg-purple-500 text-white"
                         } 
                         z-10 shadow-md`}
                     >
@@ -323,10 +316,7 @@ const Media = () => {
 
                 {/* Info */}
                 <CardContent className="p-3 flex flex-col gap-1">
-                  <h3
-                    className="font-medium text-sm truncate"
-                    title={file.name}
-                  >
+                  <h3 className="font-medium text-sm truncate" title={file.name}>
                     {file.name}
                   </h3>
                   <span className="text-xs text-muted-foreground">
@@ -368,19 +358,9 @@ const Media = () => {
         <Card>
           <CardContent className="p-12 text-center">
             <Image className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">
-              {filterType === "image"
-                ? "No images found"
-                : filterType === "video"
-                ? "No videos found"
-                : "No media found"}
-            </h3>
+            <h3 className="text-lg font-medium mb-2">No media found</h3>
             <p className="text-muted-foreground mb-4 text-sm">
-              {filterType === "image"
-                ? "Try uploading some images to get started."
-                : filterType === "video"
-                ? "Try uploading some videos to get started."
-                : "Upload your first image or video to get started."}
+              Upload your first image or video to get started
             </p>
             <Button onClick={() => setShowUploadModal(true)}>
               <Upload className="h-4 w-4 mr-2" /> Upload
@@ -411,7 +391,8 @@ const Media = () => {
       <Dialog open={showPreviewModal} onOpenChange={setShowPreviewModal}>
         <DialogContent className="max-w-5xl p-0 h-auto">
           {previewImage &&
-            (previewImage.endsWith(".mp4") || previewImage.includes("video") ? (
+            (previewImage.endsWith(".mp4") ||
+              previewImage.includes("video") ? (
               <video
                 src={previewImage}
                 controls

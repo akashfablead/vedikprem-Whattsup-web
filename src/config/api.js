@@ -2,6 +2,7 @@ import axios from "axios";
 import { errorHandler } from "../services/errorHandler";
 import { logout } from "../features/auth/authSlice";
 import { store } from "../app/store";
+
 // Base URLs from environment variables
 export const BASE_URL = import.meta.env.VITE_BASE_URL;
 
@@ -62,11 +63,6 @@ const API = {
     //bulk send
     bulk_send: "bulkmessage",
 
-    // campaigns
-    campaigns: "campaigns",
-    edit_scheduled: "bulk-messages",
-    delete_scheduled: "bulkmessage",
-
     // send message
     SEND_MESSAGE: "send-whatsapp",
     GET_SEND_MESSAGE: "bulkmessage",
@@ -80,6 +76,12 @@ const API = {
     UPDATE_STATUS: "users/status",
     UPDATE_USERS: "users/edit",
     SINGLE_USER: "users",
+
+    // campaigns
+    campaigns: "campaigns",
+    edit_scheduled: "bulk-messages",
+    delete_scheduled: "bulkmessage",
+
     //reports
     REPORTS: "reports",
     SEND_REPORT: "bulk-messages/resend",
@@ -92,6 +94,7 @@ const API = {
 
     // conversations
     CONVERSATIONS: "conversations",
+    CONVERSATIONS_MESSAGES: "/messages/send",
     CONVERSATION_BY_ID: "conversations",
     LATEST_CONTACTS: "conversations/latest/contacts",
     UNREAD_CONVERSATIONS: "conversations/unread",
@@ -100,10 +103,10 @@ const API = {
   },
 };
 
-
 // export const apiService = axios.create({
 //   baseURL: "/api",
 // });
+
 // Axios instance → always uses proxy (/api → backend)
 export const apiService = axios.create({
   baseURL: "/api",
@@ -139,5 +142,4 @@ apiService.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
 export default API;

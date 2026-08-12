@@ -120,7 +120,7 @@ const MessageDetails = () => {
   }, [searchTerm, filterStatus, messages]);
 
   return (
-    <div className="container max-w-7xl mx-auto px-4">
+    <div className="container max-w-7xl mx-auto px-0 sm:px-6 lg:px-4">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
@@ -133,13 +133,13 @@ const MessageDetails = () => {
         </div>
       </div>
       <Card className="shadow-sm border border-gray-100">
-        <CardHeader>
+        <CardHeader className="px-2 sm:px-6">
           <CardTitle>Message Delivery Status</CardTitle>
           <CardDescription>
             Track the status of automated WhatsApp messages
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-0 sm:px-6">
           {/* Top Filters */}
           {/* <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">

@@ -223,9 +223,9 @@ import API, { apiService } from "../../config/api";
 // 🔹 Thunks
 export const fetchContacts = createAsyncThunk(
   "contacts/fetchAll",
-  async (token, thunkAPI) => {
+  async ({ token, page = 1, limit = 15, search = "" }, thunkAPI) => {
     try {
-      return await contactService.getContacts(token);
+      return await contactService.getContacts(token, page, limit, search);
     } catch (err) {
       return thunkAPI.rejectWithValue(err.response?.data || err.message);
     }
@@ -344,6 +344,14 @@ const contactSlice = createSlice({
   name: "contacts",
   initialState: {
     list: [],
+    pagination: {
+      current_page: 1,
+      last_page: 1,
+      per_page: 15,
+      total: 0,
+      from: 0,
+      to: 0
+    },
     selected: null,
     loading: false,        // general loading
     uploadingCSV: false,   // 🆕 CSV upload loader
@@ -359,7 +367,16 @@ const contactSlice = createSlice({
       })
       .addCase(fetchContacts.fulfilled, (state, action) => {
         state.loading = false;
-        state.list = action.payload;
+        // Check if response has pagination wrapper
+        if (action.payload && action.payload.data) {
+          state.list = action.payload.data;
+          if (action.payload.pagination) {
+            state.pagination = action.payload.pagination;
+          }
+        } else {
+          // Fallback if backend doesn't use the wrapper yet
+          state.list = Array.isArray(action.payload) ? action.payload : [];
+        }
       })
       .addCase(fetchContacts.rejected, (state, action) => {
         state.loading = false;

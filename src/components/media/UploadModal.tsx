@@ -151,8 +151,8 @@ const UploadModal: React.FC<UploadModalProps> = ({
 
   // Limits
   const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5 MB
-  const MAX_VIDEO_SIZE = 200 * 1024 * 1024; // 200 MB
-  const MAX_VIDEO_DURATION = 300; // 300 seconds (5 min)
+  const MAX_VIDEO_SIZE = 20 * 1024 * 1024; // 20 MB
+  const MAX_VIDEO_DURATION = 30; // 30 seconds
 
   // Validation logic
   const validateFile = async (file: File): Promise<string | null> => {
@@ -167,7 +167,7 @@ const UploadModal: React.FC<UploadModalProps> = ({
     }
 
     if (type.startsWith("video/") && file.size > MAX_VIDEO_SIZE) {
-      return "Video size must be under 200 MB.";
+      return "Video size must be under 20 MB.";
     }
 
     if (type.startsWith("video/")) {
@@ -212,7 +212,7 @@ const UploadModal: React.FC<UploadModalProps> = ({
 
     if (error) {
       setErrorMessage(error);
-
+     
       setFile(null);
       setPreview(null);
       return;
@@ -258,7 +258,7 @@ const UploadModal: React.FC<UploadModalProps> = ({
 
             {/* 🟡 File Requirements Info */}
             <p className="text-xs text-muted-foreground mt-2">
-              Supported: Images (max 5MB) • Videos (max 200MB, 5 min)
+              Supported: Images (max 5MB) • Videos (max 20MB, up to 30s)
             </p>
 
             {/* 🔴 Inline validation message */}
